@@ -46,7 +46,8 @@ if (sum) {
 const happy = tip && tip !== '0,00';
 $('say').textContent = happy
   ? 'Spiridușul Fănel a mâncat în seara asta datorită vouă. 🥹'
-  : 'Spiridușul Fănel n-a uitat că n-ați lăsat bacșiș. Încă îi e foame.';
+  : tip ? 'Spiridușul Fănel n-a uitat că n-ați lăsat bacșiș. Încă îi e foame.'
+  : 'Spiridușul Fănel se uită atent ce bacșiș lăsați… 👀';
 if (happy) { $('elf').className = 'happy'; $('violin').textContent = '🔔 Clopoței pentru Fănel'; }
 
 const belly = happy
