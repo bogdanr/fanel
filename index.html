@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ro">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vă mai așteptăm pe la noi!</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;background:#06180f;color:#f6edd8;font-family:'Playfair Display',Georgia,serif;text-align:center;overflow-x:hidden}
+  body{min-height:100vh;background:radial-gradient(circle at 50% 30%,#1c5a3f,#06180f 75%)}
+  main{position:relative;max-width:440px;margin:auto;padding:28px 20px 40px}
+  canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+  h1{font:400 clamp(46px,14vw,66px)/1.1 'Great Vibes',cursive;color:#f6df9e;margin:12px 0;text-shadow:0 0 24px #ffb64d;animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{50%{transform:scale(1.05)}}
+  .shop{font-size:26px;font-weight:800;margin:0}
+  .market{color:#d9b665;letter-spacing:.5em;font-size:14px;margin:2px 0 0}
+  .receipt{background:#f6edd8;color:#14291f;border-radius:14px;padding:14px;margin:18px 0;box-shadow:0 8px 30px #0008;display:none}
+  .receipt b{display:block;font-size:40px;font-weight:800}
+  svg{width:min(70vw,290px);height:auto;margin:6px auto;display:block;animation:shiver .18s linear infinite}
+  .happy svg{animation:hop .6s ease-in-out infinite alternate}
+  @keyframes shiver{50%{transform:translateX(2px)}}
+  @keyframes hop{to{transform:translateY(-14px)}}
+  p.say{font-size:21px;line-height:1.45}
+  button{font:600 19px 'Playfair Display',serif;border:0;border-radius:40px;padding:14px 26px;background:linear-gradient(#f6df9e,#c49a45);color:#0a261c}
+</style>
+<canvas id="snow"></canvas>
+<main>
+  <p class="shop" id="shop"></p><p class="market" id="market"></p>
+  <h1>Vă mai așteptăm pe la noi!</h1>
+  <div class="receipt" id="receipt">Ați plătit<b id="sum"></b><span id="item"></span></div>
+  <div id="elf"></div>
+  <p class="say" id="say"></p>
+  <button id="violin">🎻 Ascultă-l pe Fănel</button>
+</main>
+<script>
+// Everything personal arrives after "#", which browsers never send to the server.
+const q = new URLSearchParams(location.hash.slice(1));
+const $ = id => document.getElementById(id);
+if (q.get('n')) { $('shop').textContent = q.get('n'); $('market').textContent = 'MARKET'; }
+const sum = q.get('s'), tip = q.get('b');
+if (sum) {
+  $('receipt').style.display = 'block';
+  $('sum').textContent = sum + ' lei';
+  $('item').textContent = (q.get('p') ? '1 × ' + q.get('p') : '') + (tip > '0' && tip !== '0,00' ? ' · bacșiș ' + tip + ' lei' : '');
+}
+const happy = tip && tip !== '0,00';
+$('say').textContent = happy
+  ? 'Spiridușul Fănel a mâncat în seara asta datorită vouă. 🥹'
+  : 'Spiridușul Fănel n-a uitat că n-ați lăsat bacșiș. Încă îi e foame.';
+if (happy) { $('elf').className = 'happy'; $('violin').textContent = '🔔 Clopoței pentru Fănel'; }
+
+const belly = happy
+  ? '<ellipse cx="150" cy="232" rx="62" ry="58" fill="#4c6b4a"/><path d="M96 245h108" stroke="#b7925a" stroke-width="8"/>'
+  : '<path d="M128 180h44l-6 92h-32z" fill="#4c6b4a"/><path d="M140 182h20l-6 60h-8z" fill="#d9e0c4"/>' +
+    [192,204,216,228].map(y => `<path d="M134 ${y}l14 5M166 ${y}l-14 5" stroke="#8e977a" stroke-width="3" stroke-linecap="round"/>`).join('');
+$('elf').innerHTML = `<svg viewBox="0 0 300 390">
+  <g stroke="#d9e0c4" stroke-width="${happy ? 20 : 8}" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M138 265L122 310 134 350M162 265L178 310 166 350"/>
+    <path d="M130 188L${happy ? '70 160 62 112' : '82 232 120 254'}M170 188L${happy ? '230 160 238 112' : '218 232 180 254'}"/>
+  </g>
+  <path d="M134 345q-24 0-58 18q-20 4-18-14q2 34 40 22l38-6zM166 345q24 0 58 18q20 4 18-14q-2 34-40 22l-38-6z" fill="#8c3b34"/>
+  ${belly}
+  <path d="M95 92L40 82l52 46zM205 92l55-10-52 46z" fill="#d9e0c4"/>
+  <ellipse cx="150" cy="105" rx="${happy ? 70 : 60}" ry="72" fill="#d9e0c4"/>
+  <g fill="#fff"><circle cx="124" cy="103" r="19"/><circle cx="176" cy="103" r="19"/></g>
+  <g fill="#23301f"><circle cx="124" cy="107" r="13"/><circle cx="176" cy="107" r="13"/></g>
+  <g fill="#fff"><circle cx="119" cy="101" r="5"/><circle cx="171" cy="101" r="5"/></g>
+  <path d="${happy ? 'M118 140q32 34 64 0z' : 'M130 152q20-18 40 0'}" stroke="#23301f" stroke-width="5" fill="${happy ? '#8c3b34' : 'none'}" stroke-linecap="round"/>
+  <path d="${happy ? 'M106 74q18-12 36 0M158 74q18-12 36 0' : 'M104 82l36-14M196 82l-36-14'}" stroke="#23301f" stroke-width="5" fill="none" stroke-linecap="round"/>
+  ${happy ? '<g fill="#e88" opacity=".6"><circle cx="100" cy="132" r="12"/><circle cx="200" cy="132" r="12"/></g>'
+          : '<path d="M106 122q-9 16 0 20q9-4 0-20M196 122q-9 16 0 20q9-4 0-20" fill="#8fd0ff"/>'}
+  <path d="M90 66C95-5 200-15 238 55l-9 34q-10-40-20-20l1-3q-60-32-120 0z" fill="#4c6b4a"/>
+  <path d="M90 68q60-36 120 0" stroke="#8c3b34" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <circle cx="229" cy="94" r="10" fill="#b7925a"/>
+  ${happy ? '<circle cx="62" cy="104" r="20" fill="#b7652a"/><circle cx="238" cy="104" r="20" fill="#b7652a"/>'
+          : '<path d="M105 248h90q-6 36-45 36t-45-36z" fill="#8a5a33"/><ellipse cx="150" cy="248" rx="45" ry="9" fill="#4a2e19"/>'}
+</svg>`;
+
+$('violin').onclick = () => {
+  const audio = new (window.AudioContext || window.webkitAudioContext)();
+  const notes = happy ? [[1319,.15],[1568,.15],[1760,.15],[2093,.7]] : [[440,.55],[415,.55],[392,.55],[349,1.5]];
+  let at = audio.currentTime;
+  for (const [f, len] of notes) {
+    const o = audio.createOscillator(), g = audio.createGain(), v = audio.createOscillator(), depth = audio.createGain();
+    o.type = happy ? 'sine' : 'sawtooth'; o.frequency.value = f;
+    v.frequency.value = 6; depth.gain.value = f * .012; v.connect(depth).connect(o.frequency);
+    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.25, at + .06); g.gain.linearRampToValueAtTime(0, at + len);
+    o.connect(g).connect(audio.destination);
+    o.start(at); v.start(at); o.stop(at + len); v.stop(at + len); at += len;
+  }
+};
+
+const c = $('snow'), x = c.getContext('2d');
+let flakes;
+function size() {
+  c.width = innerWidth; c.height = innerHeight;
+  flakes = Array.from({length: 130}, () => [Math.random() * c.width, Math.random() * c.height, 1 + Math.random() * 3]);
+}
+size(); onresize = size;
+(function snow(t) {
+  x.clearRect(0, 0, c.width, c.height);
+  x.fillStyle = '#ffffffb0';
+  for (const f of flakes) {
+    f[1] = (f[1] + f[2] * .5) % c.height;
+    x.beginPath(); x.arc(f[0] + Math.sin(t / 900 + f[2] * 9) * 12, f[1], f[2], 0, 7); x.fill();
+  }
+  requestAnimationFrame(snow);
+})(0);
+</script>
+</html>
