@@ -49,7 +49,7 @@
 // Everything personal arrives after "#", which browsers never send to the server.
 const q = new URLSearchParams(location.hash.slice(1));
 const $ = id => document.getElementById(id);
-if (q.get('n')) { $('shop').textContent = q.get('n'); $('market').textContent = 'MARKET'; }
+if (q.get('n')) { $('shop').textContent = q.get('n'); $('market').textContent = q.get('m') || 'MARKET'; }
 const sum = q.get('s'), tip = q.get('b');
 if (sum) {
   $('receipt').style.display = 'block';
