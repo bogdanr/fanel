@@ -41,7 +41,7 @@ const sum = q.get('s'), tip = q.get('b');
 if (sum) {
   $('receipt').style.display = 'block';
   $('sum').textContent = sum + ' lei';
-  $('item').textContent = (q.get('p') ? '1 × ' + q.get('p') : '') + (tip > '0' && tip !== '0,00' ? ' · bacșiș ' + tip + ' lei' : '');
+  $('item').textContent = (q.get('p') ? '1 × ' + q.get('p') : '') + (tip > '0' && tip !== '0,00' ? ' · din care bacșiș ' + tip + ' lei' : '');
 }
 const happy = tip && tip !== '0,00';
 $('say').textContent = happy
